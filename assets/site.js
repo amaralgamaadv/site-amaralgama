@@ -8,6 +8,11 @@
     t.setAttribute('aria-expanded',open?'true':'false');
   });
   document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');t.setAttribute('aria-expanded','false')})});}
+  var wa=document.querySelector('.wa-float');
+  if(wa){var lastY=window.scrollY;window.addEventListener('scroll',function(){
+    var y=window.scrollY,end=y+window.innerHeight>=document.documentElement.scrollHeight-80;
+    wa.classList.toggle('wa-hide',y>lastY&&y>200&&!end);lastY=y;
+  },{passive:true});}
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
