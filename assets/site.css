@@ -235,6 +235,19 @@ section{padding:clamp(72px,11vw,140px) 0}
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:90;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(5,7,4,.22);transition:transform .25s}
 .wa-float:hover{transform:scale(1.07)}
 .wa-float svg{width:27px;height:27px;fill:#fff}
+/* Celular: botão menor e escondido enquanto a pessoa rola para baixo lendo; volta ao rolar para cima ou no fim da página (auditoria dez/2026) */
+.wa-float{transition:transform .25s,opacity .25s}
+@media (max-width:860px){
+  .wa-float{right:14px;bottom:14px;width:48px;height:48px}
+  .wa-float svg{width:24px;height:24px}
+  .wa-float.wa-hide{opacity:0;transform:translateY(16px);pointer-events:none}
+}
+body:has(input:focus,textarea:focus,select:focus) .wa-float{opacity:0;pointer-events:none}
+
+/* Telas largas: conteúdo um pouco mais largo, para a abertura não ficar perdida no meio (auditoria dez/2026) */
+@media (min-width:1600px){
+  :root{--max:1400px}
+}
 
 /* Revelação suave */
 .reveal{opacity:1}
@@ -324,3 +337,14 @@ section{padding:clamp(72px,11vw,140px) 0}
 /* dez/2026 */
 [hidden]{display:none!important}
 [id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
+
+/* Página Serviços, celular: as abas quebram em linhas, para todas ficarem visíveis (auditoria dez/2026) */
+@media (max-width:640px){
+  body .sv-tabs{flex-wrap:wrap;overflow:visible;gap:8px;border-bottom:0}
+  .sv-tabs .sv-tab{white-space:normal;text-align:left;border:1px solid var(--line);padding:10px 14px;background:var(--white)}
+  .sv-tabs .sv-tab[aria-selected="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+  .sv-tabs .sv-tab[aria-selected="true"] .sv-count{color:var(--gold-bright)}
+}
+
+/* Página inicial, sem animação: o símbolo aparece direto (antes a capa ficava por cima e ele sumia) */
+@media (prefers-reduced-motion:reduce){.hm-cover{display:none}}
